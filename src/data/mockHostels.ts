@@ -1,0 +1,332 @@
+import {
+  Hostel,
+  BookingRequest,
+  ComplaintReport,
+  VerificationItem,
+} from '../types/hfms';
+
+export interface AreaOption {
+  name: string;
+  coords?: { lat: number; lng: number };
+}
+
+export const NEARBY_AREAS: AreaOption[] = [
+  { name: 'All Areas' },
+  { name: 'Kirtipur', coords: { lat: 27.6795, lng: 85.278 } },
+  { name: 'Balkhu', coords: { lat: 27.684, lng: 85.297 } },
+  { name: 'Kalanki', coords: { lat: 27.693, lng: 85.281 } },
+  { name: 'Sanepa', coords: { lat: 27.685, lng: 85.308 } },
+  { name: 'Patan', coords: { lat: 27.674, lng: 85.314 } },
+];
+
+export const ALL_AMENITIES = [
+  'Wi-Fi',
+  'Hot Water',
+  'Power Backup',
+  'Study Room',
+  'CCTV',
+  'Laundry',
+  'Parking',
+  'Attached Bathroom',
+];
+
+const DEFAULT_FOOD_MENU = [
+  {
+    day: 'Sunday',
+    breakfast: 'Aloo Paratha & Tea',
+    lunch: 'Dal Bhat, Tarkari, Achar',
+    snacks: 'Chiura & Tarkari',
+    dinner: 'Dal Bhat, Chicken/Paneer Curry',
+  },
+  {
+    day: 'Monday',
+    breakfast: 'Puri Tarkari & Milk Tea',
+    lunch: 'Dal Bhat, Saag, Aloo',
+    snacks: 'Chowmein',
+    dinner: 'Dal Bhat, Mixed Veg, Salad',
+  },
+  {
+    day: 'Tuesday',
+    breakfast: 'Bread, Egg & Tea',
+    lunch: 'Dal Bhat, Rajma, Achar',
+    snacks: 'Samosa & Chana',
+    dinner: 'Dal Bhat, Fish/Mushroom Curry',
+  },
+  {
+    day: 'Wednesday',
+    breakfast: 'Roti Tarkari & Tea',
+    lunch: 'Dal Bhat, Cauli, Papad',
+    snacks: 'Momo (Veg/Buff)',
+    dinner: 'Dal Bhat, Chicken/Tofu Curry',
+  },
+  {
+    day: 'Thursday',
+    breakfast: 'Poha & Milk Tea',
+    lunch: 'Dal Bhat, Masu/Paneer, Saag',
+    snacks: 'Biscuits & Tea',
+    dinner: 'Dal Bhat, Aloo Tama, Achar',
+  },
+  {
+    day: 'Friday',
+    breakfast: 'Aloo Paratha & Curd',
+    lunch: 'Dal Bhat, Tarkari, Papad',
+    snacks: 'Pakoda & Tea',
+    dinner: 'Fried Rice / Dal Bhat & Egg Curry',
+  },
+  {
+    day: 'Saturday',
+    breakfast: 'Chana & Puri',
+    lunch: 'Special Thali (Dal, Bhat, Masu/Paneer, Curd)',
+    snacks: 'Sel Roti & Achar',
+    dinner: 'Dal Bhat, Tarkari, Salad',
+  },
+];
+
+export const INITIAL_HOSTELS: Hostel[] = [
+  {
+    id: 'h1',
+    name: 'Annapurna Boys Hostel',
+    area: 'Kirtipur',
+    address: 'Naya Bazar, Kirtipur, Kathmandu',
+    distanceKm: 0.6,
+    forWhom: 'Male',
+    minPriceNpr: 10000,
+    maxPriceNpr: 13500,
+    rating: 4.6,
+    reviewCount: 42,
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=800&q=80',
+    amenities: ['Wi-Fi', 'Hot Water', 'Power Backup', 'Study Room', 'CCTV'],
+    rooms: [
+      { seater: 1, monthlyPriceNpr: 13500, totalBeds: 6, availableBeds: 1 },
+      { seater: 2, monthlyPriceNpr: 11500, totalBeds: 16, availableBeds: 3 },
+      { seater: 3, monthlyPriceNpr: 10000, totalBeds: 18, availableBeds: 4 },
+    ],
+    foodMenu: DEFAULT_FOOD_MENU,
+    reviews: [
+      {
+        id: 'r1',
+        author: 'Ramesh Thapa',
+        rating: 5,
+        cleanliness: 5,
+        comment: 'Very quiet study environment and walking distance to TU gate.',
+        date: '2026-09-14',
+      },
+      {
+        id: 'r2',
+        author: 'Suman Adhikari',
+        rating: 4,
+        cleanliness: 4,
+        comment: 'Good food and reliable inverter backup during power cuts.',
+        date: '2026-08-22',
+      },
+    ],
+    lat: 27.678,
+    lng: 85.277,
+  },
+  {
+    id: 'h2',
+    name: 'Everest Girls Hostel',
+    area: 'Kirtipur',
+    address: 'Tyanglaphant, Kirtipur, Kathmandu',
+    distanceKm: 0.9,
+    forWhom: 'Female',
+    minPriceNpr: 10500,
+    maxPriceNpr: 14000,
+    rating: 4.8,
+    reviewCount: 56,
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80',
+    amenities: [
+      'Wi-Fi',
+      'Hot Water',
+      'Power Backup',
+      'Study Room',
+      'CCTV',
+      'Laundry',
+    ],
+    rooms: [
+      { seater: 1, monthlyPriceNpr: 14000, totalBeds: 8, availableBeds: 2 },
+      { seater: 2, monthlyPriceNpr: 12000, totalBeds: 20, availableBeds: 5 },
+      { seater: 3, monthlyPriceNpr: 10500, totalBeds: 15, availableBeds: 2 },
+    ],
+    foodMenu: DEFAULT_FOOD_MENU,
+    reviews: [
+      {
+        id: 'r3',
+        author: 'Priya Sharma',
+        rating: 5,
+        cleanliness: 5,
+        comment: 'Safe, clean, and warden is very helpful. Hot water 24/7.',
+        date: '2026-10-02',
+      },
+    ],
+    lat: 27.681,
+    lng: 85.283,
+  },
+  {
+    id: 'h3',
+    name: 'Balkhu Student Residency',
+    area: 'Balkhu',
+    address: 'Balkhu Chowk, Ring Road, Kathmandu',
+    distanceKm: 1.8,
+    forWhom: 'Male',
+    minPriceNpr: 9500,
+    maxPriceNpr: 12500,
+    rating: 4.3,
+    reviewCount: 29,
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80',
+    amenities: ['Wi-Fi', 'Hot Water', 'Parking', 'CCTV'],
+    rooms: [
+      { seater: 2, monthlyPriceNpr: 11000, totalBeds: 14, availableBeds: 4 },
+      { seater: 3, monthlyPriceNpr: 9500, totalBeds: 21, availableBeds: 6 },
+      { seater: 4, monthlyPriceNpr: 8500, totalBeds: 16, availableBeds: 3 },
+    ],
+    foodMenu: DEFAULT_FOOD_MENU,
+    reviews: [],
+    lat: 27.684,
+    lng: 85.297,
+  },
+  {
+    id: 'h4',
+    name: 'Sanepa Co-ed Living',
+    area: 'Sanepa',
+    address: 'Sanepa Height, Lalitpur',
+    distanceKm: 3.1,
+    forWhom: 'Co-ed',
+    minPriceNpr: 11000,
+    maxPriceNpr: 15000,
+    rating: 4.5,
+    reviewCount: 34,
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80',
+    amenities: [
+      'Wi-Fi',
+      'Hot Water',
+      'Power Backup',
+      'Study Room',
+      'Attached Bathroom',
+      'Laundry',
+    ],
+    rooms: [
+      { seater: 1, monthlyPriceNpr: 15000, totalBeds: 10, availableBeds: 2 },
+      { seater: 2, monthlyPriceNpr: 12500, totalBeds: 16, availableBeds: 3 },
+      { seater: 3, monthlyPriceNpr: 11000, totalBeds: 12, availableBeds: 1 },
+    ],
+    foodMenu: DEFAULT_FOOD_MENU,
+    reviews: [],
+    lat: 27.685,
+    lng: 85.308,
+  },
+  {
+    id: 'h5',
+    name: 'Kalanki Scholar Girls Hostel',
+    area: 'Kalanki',
+    address: 'Kalanki Mandir Road, Kathmandu',
+    distanceKm: 2.5,
+    forWhom: 'Female',
+    minPriceNpr: 10000,
+    maxPriceNpr: 12000,
+    rating: 4.4,
+    reviewCount: 21,
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=800&q=80',
+    amenities: ['Wi-Fi', 'Hot Water', 'Power Backup', 'CCTV', 'Study Room'],
+    rooms: [
+      { seater: 2, monthlyPriceNpr: 12000, totalBeds: 12, availableBeds: 2 },
+      { seater: 3, monthlyPriceNpr: 10000, totalBeds: 18, availableBeds: 5 },
+    ],
+    foodMenu: DEFAULT_FOOD_MENU,
+    reviews: [],
+    lat: 27.693,
+    lng: 85.281,
+  },
+  {
+    id: 'h6',
+    name: 'Patan Heritage Boys Hostel',
+    area: 'Patan',
+    address: 'Jawalakhel, Lalitpur',
+    distanceKm: 4.2,
+    forWhom: 'Male',
+    minPriceNpr: 10000,
+    maxPriceNpr: 13000,
+    rating: 4.7,
+    reviewCount: 48,
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80',
+    amenities: [
+      'Wi-Fi',
+      'Hot Water',
+      'Power Backup',
+      'Study Room',
+      'Parking',
+      'Laundry',
+    ],
+    rooms: [
+      { seater: 1, monthlyPriceNpr: 13000, totalBeds: 5, availableBeds: 1 },
+      { seater: 2, monthlyPriceNpr: 11500, totalBeds: 14, availableBeds: 4 },
+      { seater: 3, monthlyPriceNpr: 10000, totalBeds: 15, availableBeds: 3 },
+    ],
+    foodMenu: DEFAULT_FOOD_MENU,
+    reviews: [],
+    lat: 27.674,
+    lng: 85.314,
+  },
+];
+
+export const INITIAL_BOOKINGS: BookingRequest[] = [
+  {
+    id: 'b1',
+    hostelId: 'h1',
+    hostelName: 'Annapurna Boys Hostel',
+    studentName: 'Aarav Paudel',
+    seater: 2,
+    moveInDate: '2026-11-15',
+    message: 'Looking for a quiet 2-seater room near TU.',
+    status: 'Pending',
+    createdAt: '2026-11-04',
+  },
+];
+
+export const INITIAL_COMPLAINTS: ComplaintReport[] = [
+  {
+    id: 'c1',
+    hostelId: 'h3',
+    hostelName: 'Balkhu Student Residency',
+    reportedBy: 'Bikash Gurung',
+    reason: 'Wi-Fi / Power Backup',
+    details: 'Inverter backup was not working on the 3rd floor last night.',
+    status: 'Under Review',
+    createdAt: '2026-11-03',
+  },
+];
+
+export const INITIAL_VERIFICATIONS: VerificationItem[] = [
+  {
+    id: 'v1',
+    hostelName: 'Bagmati Valley Girls Hostel',
+    ownerName: 'Sunita Maharjan',
+    area: 'Kirtipur',
+    forWhom: 'Female',
+    documents: ['Business_Registration.pdf', 'PAN_Card.jpg', 'Lease_Agreement.pdf'],
+    submittedAt: '2026-11-04',
+    status: 'Pending',
+  },
+  {
+    id: 'v2',
+    hostelName: 'Swayambhu View Boys Hostel',
+    ownerName: 'Dipendra Lama',
+    area: 'Kalanki',
+    forWhom: 'Male',
+    documents: ['Ward_Registration.pdf', 'Citizenship.jpg'],
+    submittedAt: '2026-11-02',
+    status: 'Pending',
+  },
+];
