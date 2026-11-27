@@ -1,32 +1,30 @@
 # NepStay
 
-NepStay is a hostel finder and management website for students, hostel owners, and admins in Kathmandu and Lalitpur.
+NepStay is a hostel-finding and management prototype for students, hostel owners, and administrators in Kathmandu and Lalitpur.
 
-Students can search listings, compare monthly prices, and send booking inquiries. Owners can update room availability and respond to inquiries. Admins can review hostel listings and complaints.
+Students can browse and compare hostel listings, then send booking inquiries. Owners can manage listings and respond to requests, while administrators can review listings and reports.
 
-## Run it locally
+## Getting started
 
-Install Node.js 20.19 or newer, then run:
+Install Node.js 20.19 or newer. From the project directory, install the dependencies and start the development server:
 
 ```bash
 npm install --legacy-peer-deps
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open [http://localhost:3000](http://localhost:3000) in your browser. The `--legacy-peer-deps` option is needed for the current dependency versions.
 
-The install flag is needed because the current Vite and esbuild versions have a peer dependency conflict.
+## Optional integrations
 
-## Optional keys
-
-Browsing works without API keys. Add a `.env.local` file in the project folder for AI chat and the interactive map:
+The app runs without API keys. To enable the Gemini assistant or the interactive Google Map, create a `.env` file in the project root:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
 VITE_GOOGLE_MAPS_API_KEY=your_google_maps_api_key
 ```
 
-Don't commit `.env.local`; it is ignored by Git.
+Keep your keys out of Git. The repository's `.gitignore` excludes environment files; for a deployed app, configure the keys through your hosting provider.
 
 ## Checks
 
@@ -35,4 +33,6 @@ npm run lint
 npm run build
 ```
 
-This is a prototype. Listings, accounts, bookings, and other changes use sample data in the app and aren't saved after a reload.
+## Project status
+
+This is a prototype. Hostel listings use sample data, and changes made in the app are held in memory, so they won't persist after a reload.
